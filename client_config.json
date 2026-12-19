@@ -1,0 +1,30 @@
+{
+  "city": "Bengaluru",
+  "agency_name": "Namma Bengaluru Homes & PG",
+  "dealer_name": "Rajeev Mehta / Shiv Property Consultants",
+  "office_address": "80 Feet Road, 4th Block, Koramangala, Bengaluru - 560034",
+  "office_maps_url": "https://maps.google.com/?q=Koramangala+4th+Block+Bengaluru",
+  "visit_timings": "Daily (Mon - Sun): 10:00 AM to 7:30 PM",
+  "brokerage_note": "0% Brokerage on PG bookings | Standard 1-month brokerage on 1BHK/2BHK flats (Owner-direct options available).",
+  "contact_phone": "+91-98450-11223",
+  "status_subtitle": "● Online • 24/7 Instant Reply",
+  "welcome_message": "Hello! Welcome to Namma Bengaluru Homes & PG. Which area are you looking for (PG / 1BHK / 2BHK), and what is your monthly budget? Feel free to message in any language.",
+  "quick_prompts": [
+    {
+      "label": "Koramangala PG",
+      "text": "Koramangala mein 10,000 budget mein PG chahiye, immediate shifting"
+    },
+    {
+      "label": "HSR 1BHK",
+      "text": "HSR Layout me 20k ke andar 1BHK dikhao"
+    },
+    {
+      "label": "Whitefield 2BHK",
+      "text": "Looking for a 2BHK in Whitefield under 30000, want to book site visit tomorrow"
+    },
+    {
+      "label": "Reschedule",
+      "text": "I want to reschedule my site visit"
+    }
+  ]
+}
