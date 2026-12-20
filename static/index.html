@@ -421,19 +421,43 @@
       }
     }
 
+    async function fetchWithRetry(url, options, retries = 2) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const res = await fetch(url, options);
+          if ([502, 503, 504].includes(res.status) && attempt < retries) {
+            await new Promise(r => setTimeout(r, 2500));
+            continue;
+          }
+          let data = {};
+          try {
+            data = await res.json();
+          } catch (_) {
+            data = {};
+          }
+          return { res, data };
+        } catch (err) {
+          if (attempt < retries) {
+            await new Promise(r => setTimeout(r, 2500));
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
     async function sendMessage(text) {
       addMessage(text, "user");
       sendBtn.disabled = true;
       sendBtn.textContent = "...";
       try {
-        const res = await fetch("/api/chat", {
+        const { res, data } = await fetchWithRetry("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ session_id: sessionId, message: text }),
         });
-        const data = await res.json();
         if (!res.ok) {
-          addMessage("⚠️ " + (data.detail || "Error occurred."), "bot");
+          addMessage("⚠️ " + (data.detail || "Temporary server traffic. Please resend your message in a few seconds."), "bot");
         } else {
           const prevVisitCount = cachedVisits.length;
           addMessage(data.reply, "bot");
@@ -443,7 +467,7 @@
           }
         }
       } catch (err) {
-        addMessage("⚠️ Could not connect to server. Please ensure the FastAPI server is running.", "bot");
+        addMessage("⚠️ Network is taking a moment to respond. Please try sending your message again.", "bot");
       } finally {
         sendBtn.disabled = false;
         sendBtn.textContent = "Send";
